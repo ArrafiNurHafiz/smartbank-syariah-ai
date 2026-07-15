@@ -1,70 +1,94 @@
 <!DOCTYPE html>
-<html class="dark" lang="id">
+<html lang="id">
+<script>(function(){var t=localStorage.getItem('appTheme');document.documentElement.classList.toggle('dark',t!=='light')})()</script>
+<script>
+(function(){function h(h){h=(h||'').replace('#','');if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var r=parseInt(h.substring(0,2),16),g=parseInt(h.substring(2,4),16),b=parseInt(h.substring(4,6),16);return isNaN(r+g+b)?null:r+' '+g+' '+b;}try{var c=JSON.parse(localStorage.getItem('appThemeColors'));if(!c||!c.colors)return;var m={primary:'--primary',secondary:'--secondary',text:'--text',surface:'--surface'},r=document.documentElement;for(var k in m){if(c.colors[k])r.style.setProperty(m[k],h(c.colors[k]));}}catch(e){}})();
+</script>
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Admin Login | SmartBank Syariah AI</title>
+<title>Admin Login | SmartBank AI</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --page: 242 240 236; --surface: 255 255 255; --surface-alt: 235 234 230; --surface-dim: 228 227 224;
+  --primary: 16 140 100; --primary-container: 214 250 230; --on-primary: 255 255 255;
+  --on-primary-container: 6 78 59;
+  --secondary: 100 108 120; --secondary-container: 235 237 240;
+  --text: 22 25 35; --text-secondary: 105 112 125; --border: 215 213 210;
+  --error: 210 40 40; --error-container: 254 242 242; --warning: 217 119 6;
+}
+.dark {
+  --page: 15 17 23; --surface: 26 29 39; --surface-alt: 37 40 54; --surface-dim: 20 23 33;
+  --primary: 52 211 153; --primary-container: 6 78 59; --on-primary: 0 56 41;
+  --on-primary-container: 214 250 230;
+  --secondary: 156 163 175; --secondary-container: 55 65 81;
+  --text: 241 245 249; --text-secondary: 148 163 184; --border: 42 45 53;
+  --error: 255 180 171; --error-container: 147 0 10; --warning: 251 191 36;
+}
+</style>
 <script id="tailwind-config">
   tailwind.config = {
     darkMode: "class",
     theme: {
       extend: {
         colors: {
-          tertiary: "#e6c183",
-          "surface-variant": "#353534",
-          error: "#ffb4ab",
-          "secondary-container": "#ad5401",
-          "surface-tint": "#8ed5b9",
-          "on-error-container": "#ffdad6",
-          "inverse-surface": "#e5e2e1",
-          surface: "#131313",
-          "on-primary-fixed-variant": "#00513d",
-          "on-primary": "#003829",
-          "on-secondary-fixed": "#311300",
-          "sharia-green-deep": "#083B2D",
-          "on-surface": "#e5e2e1",
-          outline: "#89938d",
-          "charcoal-surface": "#1A1A1A",
-          "on-error": "#690005",
-          "ivory-text": "#F5F5F0",
-          "inverse-primary": "#226a53",
-          primary: "#8ed5b9",
-          "on-tertiary": "#422d00",
-          "tertiary-fixed-dim": "#e6c183",
-          "surface-container-highest": "#353534",
-          "on-background": "#e5e2e1",
-          "on-secondary-fixed-variant": "#733600",
-          secondary: "#ffb787",
-          "outline-variant": "#3f4944",
-          "error-container": "#93000a",
-          "tertiary-container": "#674d1a",
-          "surface-container-lowest": "#0e0e0e",
-          "on-tertiary-fixed-variant": "#5b4311",
-          "on-primary-container": "#8cd2b6",
-          "primary-container": "#0d5c46",
-          background: "#131313",
-          "secondary-fixed-dim": "#ffb787",
-          "surface-dim": "#131313",
-          "on-tertiary-fixed": "#271900",
-          "bronze-accent": "#AD844A",
-          "surface-container-low": "#1c1b1b",
-          "on-secondary": "#512400",
-          "inverse-on-surface": "#313030",
-          "surface-container": "#201f1f",
-          "primary-fixed-dim": "#8ed5b9",
-          "on-secondary-container": "#ffede3",
-          "on-primary-fixed": "#002117",
-          "tertiary-fixed": "#ffdea8",
-          "on-tertiary-container": "#e3bf81",
-          "surface-container-high": "#2a2a2a",
-          "primary-fixed": "#aaf1d4",
-          "warning-amber": "#FFBF00",
-          "on-surface-variant": "#bfc9c2",
-          "surface-bright": "#393939",
-          "secondary-fixed": "#ffdcc7"
+          page: 'rgb(var(--page) / <alpha-value>)',
+          background: 'rgb(var(--page) / <alpha-value>)',
+          'on-background': 'rgb(var(--text) / <alpha-value>)',
+          surface: 'rgb(var(--surface) / <alpha-value>)',
+          'charcoal-surface': 'rgb(var(--surface) / <alpha-value>)',
+          'surface-container': 'rgb(var(--surface) / <alpha-value>)',
+          'surface-container-low': 'rgb(var(--surface-dim) / <alpha-value>)',
+          'surface-container-lowest': 'rgb(var(--surface-dim) / <alpha-value>)',
+          'surface-container-high': 'rgb(var(--surface-alt) / <alpha-value>)',
+          'surface-container-highest': 'rgb(var(--surface-alt) / <alpha-value>)',
+          'surface-variant': 'rgb(var(--surface-alt) / <alpha-value>)',
+          'surface-dim': 'rgb(var(--surface-dim) / <alpha-value>)',
+          'surface-bright': 'rgb(var(--surface) / <alpha-value>)',
+          'inverse-surface': 'rgb(var(--text) / <alpha-value>)',
+          'on-surface': 'rgb(var(--text) / <alpha-value>)',
+          'ivory-text': 'rgb(var(--text) / <alpha-value>)',
+          'inverse-on-surface': 'rgb(var(--page) / <alpha-value>)',
+          'on-surface-variant': 'rgb(var(--text-secondary) / <alpha-value>)',
+          primary: 'rgb(var(--primary) / <alpha-value>)',
+          'surface-tint': 'rgb(var(--primary) / <alpha-value>)',
+          'primary-fixed': 'rgb(var(--primary) / <alpha-value>)',
+          'primary-fixed-dim': 'rgb(var(--primary) / <alpha-value>)',
+          'inverse-primary': 'rgb(var(--primary) / <alpha-value>)',
+          'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
+          'on-primary-fixed': 'rgb(var(--on-primary) / <alpha-value>)',
+          'on-primary-fixed-variant': 'rgb(var(--on-primary) / <alpha-value>)',
+          'on-primary-container': 'rgb(var(--on-primary) / <alpha-value>)',
+          'primary-container': 'rgb(var(--primary-container) / <alpha-value>)',
+          secondary: 'rgb(var(--secondary) / <alpha-value>)',
+          'secondary-fixed': 'rgb(var(--secondary) / <alpha-value>)',
+          'secondary-fixed-dim': 'rgb(var(--secondary) / <alpha-value>)',
+          'on-secondary': 'rgb(var(--text) / <alpha-value>)',
+          'on-secondary-fixed': 'rgb(var(--text) / <alpha-value>)',
+          'on-secondary-fixed-variant': 'rgb(var(--text) / <alpha-value>)',
+          'on-secondary-container': 'rgb(var(--text) / <alpha-value>)',
+          'secondary-container': 'rgb(var(--secondary-container) / <alpha-value>)',
+          tertiary: 'rgb(var(--secondary) / <alpha-value>)',
+          'tertiary-fixed': 'rgb(var(--secondary) / <alpha-value>)',
+          'tertiary-fixed-dim': 'rgb(var(--secondary) / <alpha-value>)',
+          'on-tertiary': 'rgb(var(--text) / <alpha-value>)',
+          'on-tertiary-fixed': 'rgb(var(--text) / <alpha-value>)',
+          'on-tertiary-fixed-variant': 'rgb(var(--text) / <alpha-value>)',
+          'on-tertiary-container': 'rgb(var(--text) / <alpha-value>)',
+          'tertiary-container': 'rgb(var(--secondary-container) / <alpha-value>)',
+          error: 'rgb(var(--error) / <alpha-value>)',
+          'error-container': 'rgb(var(--error-container) / <alpha-value>)',
+          'on-error': 'rgb(var(--text) / <alpha-value>)',
+          'on-error-container': 'rgb(var(--text) / <alpha-value>)',
+          outline: 'rgb(var(--border) / <alpha-value>)',
+          'outline-variant': 'rgb(var(--border) / <alpha-value>)',
+          'warning-amber': 'rgb(var(--warning) / <alpha-value>)',
+          'bronze-accent': 'rgb(var(--secondary) / <alpha-value>)',
+          'sharia-green-deep': 'rgb(var(--primary-container) / <alpha-value>)',
+          'overlay': 'rgb(var(--overlay) / <alpha-value>)',
         },
         borderRadius: {
           DEFAULT: "0.25rem",
@@ -134,39 +158,39 @@
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     overflow: hidden;
-    background: #131313;
+    background: rgb(var(--page));
   }
   .glass-panel {
-    background: rgba(26, 26, 26, 0.75);
+    background: rgba(var(--surface), 0.75);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(142, 213, 185, 0.08);
+    border: 1px solid rgba(var(--primary), 0.08);
   }
   .glass-panel-strong {
-    background: rgba(26, 26, 26, 0.88);
+    background: rgba(var(--surface), 0.88);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(142, 213, 185, 0.1);
+    border: 1px solid rgba(var(--primary), 0.1);
   }
   .input-focus-glow:focus-within {
-    box-shadow: 0 0 0 2px rgba(142, 213, 185, 0.25), 0 0 20px rgba(142, 213, 185, 0.08);
-    border-color: #8ed5b9;
+    box-shadow: 0 0 0 2px rgba(var(--primary), 0.25), 0 0 20px rgba(var(--primary), 0.08);
+    border-color: rgb(var(--primary));
   }
   .sharia-gradient {
-    background: linear-gradient(135deg, #083B2D 0%, #0d5c46 50%, #1A1A1A 100%);
+    background: linear-gradient(135deg, rgb(var(--primary-container)) 0%, rgb(var(--primary)) 50%, rgb(var(--surface)) 100%);
     background-size: 200% 200%;
     animation: gradientShift 15s ease infinite;
   }
   .sharia-glow {
-    box-shadow: 0 0 30px rgba(142, 213, 185, 0.12);
+    box-shadow: 0 0 30px rgba(var(--primary), 0.12);
   }
   .sharia-glow-hover:hover {
-    box-shadow: 0 0 40px rgba(142, 213, 185, 0.25);
+    box-shadow: 0 0 40px rgba(var(--primary), 0.25);
   }
   /* Animated background grid */
   .animated-grid {
     background-image:
-      linear-gradient(rgba(142, 213, 185, 0.03) 1px, transparent 1px),
+      linear-gradient(rgba(var(--primary), 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(142, 213, 185, 0.03) 1px, transparent 1px);
     background-size: 60px 60px;
   }
@@ -191,6 +215,13 @@
   .divider-gradient {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(142, 213, 185, 0.3), transparent);
+  }
+  /* Smooth icon transition for password toggle */
+  #toggleIcon {
+    transition: transform 200ms ease, opacity 200ms ease;
+  }
+  #toggleIcon.flip {
+    transform: rotateY(180deg);
   }
 </style>
 </head>
@@ -235,8 +266,8 @@
             <span class="material-symbols-outlined text-primary text-3xl font-bold" style="font-variation-settings:'FILL'1;">shield_person</span>
           </div>
           <div>
-            <h1 class="text-2xl font-bold text-white tracking-tight">SmartBank AI</h1>
-            <p class="text-xs text-primary/70 uppercase tracking-[0.15em] font-semibold">Admin Console v4.8.2</p>
+            <h1 class="text-2xl font-bold text-on-primary-container tracking-tight">SmartBank AI</h1>
+            <p class="text-xs text-primary/80 uppercase tracking-[0.15em] font-semibold">Admin Console v4.8.2</p>
           </div>
         </div>
 
@@ -251,7 +282,7 @@
             <span class="text-primary">Ekosistem</span>
             Perbankan Syariah.
           </h2>
-          <p class="text-base lg:text-lg text-white/60 max-w-lg leading-relaxed">
+          <p class="text-base lg:text-lg text-on-primary-container/70 max-w-lg leading-relaxed">
             Akses administrator untuk pemantauan simulasi real-time, manajemen pengguna, analisis kepatuhan syariah, dan audit laboratorium virtual.
           </p>
 
@@ -259,38 +290,38 @@
           <div class="flex gap-8 mt-10">
             <div>
               <p class="text-2xl font-bold text-primary">50+</p>
-              <p class="text-xs text-white/40 uppercase tracking-wider">Institusi</p>
+              <p class="text-xs text-on-primary-container/50 uppercase tracking-wider">Institusi</p>
             </div>
-            <div class="w-px bg-white/10"></div>
+            <div class="w-px bg-border-light/30"></div>
             <div>
               <p class="text-2xl font-bold text-primary">4.8k</p>
-              <p class="text-xs text-white/40 uppercase tracking-wider">Sesi Aktif</p>
+              <p class="text-xs text-on-primary-container/50 uppercase tracking-wider">Sesi Aktif</p>
             </div>
-            <div class="w-px bg-white/10"></div>
+            <div class="w-px bg-border-light/30"></div>
             <div>
               <p class="text-2xl font-bold text-primary">99.9%</p>
-              <p class="text-xs text-white/40 uppercase tracking-wider">Uptime</p>
+              <p class="text-xs text-on-primary-container/50 uppercase tracking-wider">Uptime</p>
             </div>
           </div>
         </div>
 
         <!-- Bottom: Footer -->
-        <div class="flex items-center justify-between text-xs text-white/30 mt-8">
+        <div class="flex items-center justify-between text-xs text-on-primary-container/40 mt-8">
           <div class="flex gap-6">
-            <span>© 2024 SmartBank Syariah AI</span>
+            <span>© 2024 SmartBank AI</span>
             <a href="#" class="hover:text-primary transition-colors">Kebijakan Privasi</a>
             <a href="#" class="hover:text-primary transition-colors">Dokumentasi</a>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-green-500"></span>
-            <span class="text-white/40">Sistem Aman</span>
+            <span class="text-on-primary-container/50">Sistem Aman</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Right Side: Login Form (2/5) -->
-    <section class="lg:col-span-2 bg-charcoal-surface/95 backdrop-blur-sm flex flex-col justify-center p-8 lg:p-12 relative overflow-hidden">
+    <section class="lg:col-span-2 bg-surface/90 backdrop-blur-sm flex flex-col justify-center p-8 lg:p-12 relative overflow-hidden">
       <!-- Subtle decorative top border -->
       <div class="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-primary/50 to-transparent"></div>
 
@@ -300,8 +331,8 @@
           <span class="material-symbols-outlined text-sharia-green-deed font-bold">shield_person</span>
         </div>
         <div>
-          <h1 class="font-bold text-white text-lg">SmartBank AI</h1>
-          <p class="text-[10px] text-primary/70 uppercase tracking-widest font-semibold">Admin Console</p>
+          <h1 class="font-bold text-on-primary-container text-lg">SmartBank AI</h1>
+          <p class="text-[10px] text-primary/80 uppercase tracking-widest font-semibold">Admin Console</p>
         </div>
       </div>
 
@@ -330,7 +361,7 @@
           <div class="space-y-1.5">
             <div class="flex justify-between items-center">
               <label class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider" for="password">Kata Sandi</label>
-              <a class="text-[11px] text-bronze-accent hover:text-secondary transition-colors font-semibold" href="#">Lupa?</a>
+              <a class="text-[11px] text-bronze-accent hover:text-secondary transition-colors font-semibold" href="#" id="forgotAdminPassword">Lupa?</a>
             </div>
             <div class="relative group input-focus-glow transition-all duration-300 rounded-xl border border-outline-variant/60 bg-surface-container-low/80 hover:border-outline-variant overflow-hidden">
               <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -383,6 +414,14 @@
       </div>
     </section>
   </main>
+
+  <!-- Notification Toast -->
+  <div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 translate-y-20 opacity-0" id="notification">
+      <div class="bg-error-container text-on-error-container px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4">
+          <span class="material-symbols-outlined">error</span>
+          <p class="font-medium" id="notificationText"></p>
+      </div>
+  </div>
 
   <!-- Scripts -->
   <script>
@@ -483,30 +522,87 @@
         pwd.type = 'password';
         icon.innerText = 'visibility';
       }
+      icon.classList.toggle('flip');
     }
+
+    // ── AUTH HELPERS ──
+    function getUsers(){ try{ return JSON.parse(localStorage.getItem('lidm_users')||'[]'); }catch(e){ return []; } }
+
+    function notify(msg){
+        if (window.ToggleEngine && window.ToggleEngine.toast) {
+            window.ToggleEngine.toast(msg, { type: 'error', duration: 3500 });
+            return;
+        }
+        const notification = document.getElementById('notification');
+        if (!notification) { alert(msg); return; }
+        const text = document.getElementById('notificationText');
+        text.textContent = msg;
+        notification.classList.replace('translate-y-20', 'translate-y-0');
+        notification.classList.replace('opacity-0', 'opacity-100');
+        setTimeout(function(){ notification.classList.replace('translate-y-0', 'translate-y-20'); notification.classList.replace('opacity-100','opacity-0'); }, 3500);
+    }
+
+    // ── Forgot Admin Password Hint ──
+    document.getElementById('forgotAdminPassword').addEventListener('click', function(e) {
+      e.preventDefault();
+      notify('Gunakan kredensial admin yang telah didaftarkan.');
+    });
 
     // Form submit
     document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const btn = e.target.querySelector('button[type="submit"]');
       const content = document.getElementById('btnContent');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
 
       btn.disabled = true;
       content.innerHTML = '<span class="material-symbols-outlined animate-spin text-lg">sync</span> <span class="font-semibold text-base">Mengautentikasi...</span>';
 
       setTimeout(function() {
+        // Verify admin credentials from localStorage
+        const users = getUsers();
+        const adminUser = users.find(function(u) { return u.username === username && u.role === 'admin'; });
+
+        if (!adminUser) {
+          content.innerHTML = '<span class="material-symbols-outlined text-lg">error</span> <span class="font-semibold text-base">Admin tidak ditemukan</span>';
+          btn.classList.remove('bg-primary', 'hover:bg-primary-fixed-dim');
+          btn.classList.add('bg-error');
+          setTimeout(function() {
+            btn.disabled = false;
+            content.innerHTML = '<span class="font-semibold text-base">Masuk ke Panel Kontrol</span> <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>';
+            btn.classList.remove('bg-error');
+            btn.classList.add('bg-primary', 'hover:bg-primary-fixed-dim');
+          }, 2000);
+          notify('Akun admin tidak ditemukan. Hubungi administrator.');
+          return;
+        }
+
+        if (adminUser.password !== password) {
+          content.innerHTML = '<span class="material-symbols-outlined text-lg">error</span> <span class="font-semibold text-base">Kata sandi salah</span>';
+          btn.classList.remove('bg-primary', 'hover:bg-primary-fixed-dim');
+          btn.classList.add('bg-error');
+          setTimeout(function() {
+            btn.disabled = false;
+            content.innerHTML = '<span class="font-semibold text-base">Masuk ke Panel Kontrol</span> <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>';
+            btn.classList.remove('bg-error');
+            btn.classList.add('bg-primary', 'hover:bg-primary-fixed-dim');
+          }, 2000);
+          notify('Kata sandi salah.');
+          return;
+        }
+
         content.innerHTML = '<span class="material-symbols-outlined text-lg">check_circle</span> <span class="font-semibold text-base">Akses Diberikan</span>';
         btn.classList.remove('bg-primary', 'hover:bg-primary-fixed-dim');
         btn.classList.add('bg-sharia-green-deep');
 
         setTimeout(function() {
-          var adminUser = document.getElementById('username').value.trim() || 'Admin';
           localStorage.setItem('isLoggedIn', 'true');
           localStorage.setItem('userRole', 'admin');
-          localStorage.setItem('currentUser', adminUser);
+          localStorage.setItem('currentUser', username);
           window.location.href = '../Dashboard_Siswa/Dashboard_admin.php';
         }, 1000);
-      }, 1500);
+      }, 800);
     });
 
     // Keyboard shortcut: Ctrl+Shift+L to focus username
